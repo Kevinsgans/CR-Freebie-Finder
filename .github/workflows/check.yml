@@ -5,6 +5,11 @@ on:
     # Once per day at 09:00 UTC. GitHub cron can drift by a few minutes.
     - cron: "0 9 * * *"
   workflow_dispatch:
+    inputs:
+      test_mode:
+        description: "Send a test notification instead of checking sources"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -27,4 +32,5 @@ jobs:
       - name: Run freebie check
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          TEST_MODE: ${{ github.event.inputs.test_mode }}
         run: python check.py

@@ -59,6 +59,19 @@ python check.py
 Every inspected item is logged with its age, which rules matched (if any),
 and the decision (NOTIFY / IGNORE), so runs are easy to audit.
 
+### Test mode
+
+Send a sample alert through the real webhook without checking sources:
+
+```bash
+python check.py --test
+```
+
+On GitHub Actions: **Run workflow** → tick `test_mode` → **Run workflow**.
+
+Note: the in-game daily shop is not available from any public feed/API, so
+the notifier only watches news sources — it cannot report shop contents.
+
 ## GitHub Actions
 
 `.github/workflows/check.yml` runs `python check.py` automatically once per

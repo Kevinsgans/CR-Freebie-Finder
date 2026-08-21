@@ -445,7 +445,29 @@ def notify_discord(matches):
     return all_sent
 
 
+def run_test_notification():
+    print("=== TEST MODE: sending a sample notification ===")
+    item = make_item(
+        "reddit",
+        "[TEST] Free Evo available from new event",
+        "Test message from the CR Freebie Notifier - if you see this, "
+        "Discord delivery works.",
+        "https://www.reddit.com/r/ClashRoyale/",
+        datetime.now(timezone.utc),
+    )
+    _, reasons = is_big_freebie(item)
+    if not notify_discord([(item, reasons)]):
+        return 1
+    return 0
+
+
 def main():
+    test_mode = "--test" in sys.argv or os.environ.get(
+        "TEST_MODE", ""
+    ).strip().lower() in ("1", "true", "yes")
+    if test_mode:
+        return run_test_notification()
+
     print(
         f"=== Clash Royale freebie check — "
         f"{datetime.now(timezone.utc).isoformat(timespec='seconds')} ==="
